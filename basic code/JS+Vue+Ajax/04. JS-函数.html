@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS-函数</title>
+</head>
+
+<body>
+
+
+  <script>
+    //函数的定义及调用-具名函数
+    function add(a, b) {
+      return a + b;
+    }
+    let result = add(1, 2);
+    document.write(result);
+    console.log(add(3, 5));
+    //函数的调用可以传递多个参数,最后传入的参数会被忽略
+    alert(add(3, 5, 5));
+    //函数的定义及调用-匿名函数
+    //函数表达式
+    let sub = function (a, b) {
+      return a - b;
+    }
+    //箭头函数
+    let sub1 = (a,b) => a-b;
+    //调用匿名函数
+    let result2 = sub(2, 1);
+    document.write(result2);
+    document.write(sub1(200,100));
+
+  </script>
+</body>
+
+</html>

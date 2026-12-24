@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- 声明当前文档使用 HTML5 -->
+
+<html lang="zh-CN">
+<!-- 设置网页语言为简体中文 -->
+
+<head>
+    <!-- 设置字符编码，防止中文乱码 -->
+    <meta charset="UTF-8">
+
+    <!-- 设置浏览器标签页标题 -->
+    <title>员工管理</title>
+
+    <!-- 内部样式表，用于设置页面样式 -->
+    <style>
+        /* ==================== 顶部导航栏 ==================== */
+
+        /* 类选择器，选中 class 为 header 的元素 */
+        .header {
+            /* 开启 Flex 弹性布局，默认让子元素水平排列 */
+            display: flex;
+
+            /* 主轴两端对齐，系统名称靠左，退出登录靠右 */
+            justify-content: space-between;
+            /* flex-start; 从头开始排列 */
+            /* flex-end; 从尾开始排列 */
+            /* center; 居中排列*/
+            /* space-around; 平分剩余空间 */
+            /* space-between; 先两边贴边展示，再平分剩余空间 */
+
+            /* 交叉轴居中，让子元素垂直居中 */
+            align-items: center;
+
+            /* 设置背景颜色为灰色 */
+            background-color: #aaaaaa;
+
+            /* 设置导航栏高度为46像素 */
+            height: 46px;
+
+            /* 设置内边距，上下0，左右15像素 */
+            padding: 0 15px;
+        }
+
+
+        /* ==================== 左侧系统名称 ==================== */
+
+        /* 类选择器，选中 class 为 title 的元素 */
+        .title {
+            /* 设置文字颜色为白色 */
+            color: white;
+
+            /* 设置字体大小为36像素 */
+            font-size: 36px;
+
+            /* 设置字体加粗，相当于 font-weight: 700 */
+            font-weight: bold;
+
+            /* 优先使用楷体，如果没有则使用等宽字体 */
+            font-family: "楷体", monospace;
+        }
+
+
+        /* ==================== 右侧退出登录 ==================== */
+
+        /* 类选择器，选中 class 为 logout 的元素 */
+        .logout {
+            /* 设置超链接文字颜色为白色 */
+            color: white;
+
+            /* 去除超链接默认的下划线 */
+            text-decoration: none;
+
+            /* 设置字体大小为14像素 */
+            font-size: 14px;
+
+            /* 设置边框，宽度1像素，实线，深灰色 */
+            border: 1px solid #777;
+
+            /* 设置内边距，上下0，左右10像素 */
+            padding: 0 10px;
+
+            /* 高度为父元素高度的100%，即46像素 */
+            height: 100%;
+
+            /* 盒子模型，设置的宽高包含内容、内边距和边框 */
+            /* 防止添加边框后实际高度超过导航栏 */
+            box-sizing: border-box;
+
+            /* 开启弹性布局，让图标和文字水平排列 */
+            display: flex;
+
+            /* 让图标和文字垂直居中 */
+            align-items: center;
+
+            /* 设置图标和文字之间的间距为8像素 */
+            gap: 8px;
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            margin: 20px auto;
+        }
+
+        .search input,
+        .search select {
+            width: 200px;
+            height: 40px;
+            padding: 0 10px;
+            margin-left: 15px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .search button {
+            width: 70px;
+            height: 35px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .query {
+            background-color: #409eff;
+        }
+
+        .clear {
+            background-color: #909399;
+        }
+    </style>
+</head>
+
+<!-- 网页主体，浏览器中显示的内容写在这里 -->
+
+<body>
+    <!-- div 作为导航栏的父容器，通过 class 引入对应的CSS样式 -->
+    <div class="header">
+        <div class="title">tlias 智能学习辅助系统</div>
+        <a href="#" class="logout">
+            <span>⏻</span>
+            <span>退出登录</span>
+        </a>
+    </div>
+    <!-- ==================== 顶部导航栏结束 ==================== -->
+    <form class="search" action="/search" method="post">
+        <div>
+            <label for="name">姓名</label>
+            <input type="text" id="name" name="name" placeholder="请输入员工姓名">
+        </div>
+
+        <div>
+            <label for="gender">性别</label>
+            <select id="gender" name="gender">
+                <option value="">请选择</option>
+                <option value="1">男</option>
+                <option value="2">女</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="job">职位</label>
+            <select id="job" name="job">
+                <option value="">请选择</option>
+                <option value="1">班主任</option>
+                <option value="2">讲师</option>
+                <option value="3">学工主管</option>
+                <option value="4">教研主管</option>
+                <option value="5">咨询师</option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit" class="query">查询</button>
+            <button type="reset" class="clear">清空</button>
+        </div>
+    </form>
+</body>
+
+</html>

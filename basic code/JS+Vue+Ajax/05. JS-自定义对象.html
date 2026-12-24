@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS-函数</title>
+</head>
+
+<body>
+
+
+  <script>
+    //1. 自定义对象
+    let user = {
+      name: "Tom",
+      age: 18,
+      sex: "男",
+      //方法（不要使用箭头函数）（可以省略function）
+      //箭头函数中，this指向的是当前对象的父级（window）
+      sing() {
+        alert(`${this.age}岁的${this.name}${this.sex}士会唱歌`);
+      }
+    }
+    //调用方法
+    user.sing();
+    document.write(user.name);
+    document.write("<br>");
+    document.write(user.age);
+    document.write("<br>");
+    document.write(user.sex);
+    //JSON-JS对象标记法
+    let person = {
+      name: "Tom",
+      age: 18,
+      sex: "男",
+    }
+    let a = JSON.stringify(person);
+    alert(a);
+    let b = JSON.parse(a);
+    alert(b.name);
+    let personJson ='{"name":"Tom","age":18,"sex":"男"}';
+    alert(JSON.parse(personJson).name);
+  </script>
+</body>
+
+</html>

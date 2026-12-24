@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> 表单标签</title>
+</head>
+
+<body>
+  <!-- form表单
+        action属性：指定表单数据提交的URL
+        method属性：指定提交方法，get或post(默认get)
+        get方法提交数据时，数据会显示在URL中
+        特点:
+        1.数据会直接显示在URL中，不安全，不能用于提交敏感信息，不推荐使用
+        2.数据量不能超过2KB，不适合提交大数据量的表单
+        post方法提交数据时，数据不会显示在URL中,数据会在请求体中提交到服务端
+        特点:
+        1.数据不会直接显示在URL中，安全，适合提交敏感信息
+        2.数据量没有限制，适合提交大数据量的表单
+        注意:表单项要想能够采集数据，必须有name属性，且name属性的值不能重复
+  -->
+  <form action="/save" method="post">
+    <!-- input输入框 -->
+    姓名:<input type="text" name="name">
+    密码:<input type="password" name="password">
+    <!-- 提交按钮 -->
+    <input type="submit" value="提交">
+  </form>
+</body>
+
+</html>

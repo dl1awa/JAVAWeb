@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS-数据类型</title>
+</head>
+<body>
+  
+
+  <script>
+    //1. 数据类型
+    alert(typeof 10); // number
+    alert(typeof 1.5); // number
+    
+    alert(typeof true); // boolean
+    alert(typeof false); // boolean
+
+    alert(typeof "Hello"); // string
+    alert(typeof 'JS'); // string
+    alert(typeof `JavaScript`); // string
+
+    alert(typeof null); // object
+    alert(typeof undefined); // undefined
+    
+    let a ;
+    alert(typeof a); // undefined
+    
+    //模板字符串
+    let name = "Tom";
+    let age = 18;
+    console.log(`Hello ${name},今年${age}岁`);
+
+    alert(`Hello ${name},今年${age}岁`); // Hello Tom,今年18岁
+  </script>
+</body>
+</html>
